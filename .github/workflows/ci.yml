@@ -7,7 +7,7 @@ on:
     workflow_dispatch:
     schedule:
         # Default warm-up cadence; bump to */10 or throttle to 0 */6 per fixture.
-        - cron: "*/30 * * * *"
+        - cron: "*/10 * * * *"
 
 permissions:
     contents: read
