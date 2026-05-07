@@ -1,42 +1,41 @@
-# QA card — `<fixture-repo-name>`
-
-Each fixture overrides this file with concrete values.
+# QA card — ftm-no-protections
 
 ## Description
 
-(One sentence — what FTM Overview state does this fixture demonstrate?)
+A repo with no protections enabled and a high flake rate (40%). Drives the "needs everything turned on" verdict family and the "biggest disruption" suggested-card bucket on the landing hero.
 
 ## Audit cells exercised
 
-(Reference rows from `2026-04-30-ftm-overview-copy-audit.md`. Example: `§3.4 #4`, `§5.2 #1/#2`.)
+- §3.4 #2 next-action — "Start with Prevention. Enable Early Flake Detection."
+- §5.2 #6 prevention verdict — "{N} new flaky tests reached your default branch this month. Prevention is off."
+- §6.2 #4a/#4b mitigation verdict — "{N} flaky failures reached your pipelines this month."
+- §2.5 suggested-card buckets: quick-enable (EFD off + has activity), biggest-disruption (≥20 pipeline failures)
 
 ## Required Datadog toggles
 
-| Toggle | State | Where to set |
+| Toggle | State | Notes |
 | --- | --- | --- |
-| EFD | on / off | Test Optimization → Repo settings → Early Flake Detection |
-| PR Gate | covering / not | Source Code → PR Gates → rule type `no_new_flaky_tests` |
-| ATR | on / off | Test Optimization → Repo settings → Auto Test Retries |
-| Policies | none / some / full | Test Optimization → Repo settings → Flaky Test Policies |
+| EFD | **off** | Repo settings |
+| PR Gate | **off** | No rule covers this repo |
+| ATR | **off** | Repo settings |
+| Policies | **none** | Default policy off |
 
 ## Special setup steps
 
-(Anything beyond toggles. E.g., install GitHub App, manually quarantine X, create notification rule for team Y.)
+None.
 
 ## Expected verdicts (after warm-up)
 
-- §3.4 next-action: `<the exact copy this fixture should render>`
-- §5.2 prevention verdict: `<...>`
-- §6.2 mitigation verdict: `<...>`
-- §7.2 remediation verdict: `<...>`
+- §3.4 next-action: "Start with Prevention. Enable Early Flake Detection."
+- §5.2 prevention verdict: "{N} new flaky tests reached your default branch this month. Prevention is off." where N matches `newFlakyTests` count
+- §6.2 mitigation verdict: "{N} flaky failures reached your pipelines this month. Turn on Mitigation to recover them and isolate tests that keep flaking."
 
 ## Readiness
 
-Ready for QA at: T+_ days after first push.
+- T+3: biggest-disruption ≥20 pipeline failures (after dense `*/10 min` cron)
+- T+14: full population including `newFlakyTests > 0`
 
 ## How to refresh
-
-If CI has gone silent (>60d inactive), kick a run:
 
 ```bash
 git commit --allow-empty -m "rerun" && git push

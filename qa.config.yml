@@ -1,19 +1,21 @@
-# Per-fixture QA configuration. Fixtures override this file.
-# DO NOT change in the template; change only in spawned fixtures.
-
-description: "TEMPLATE — overridden by each fixture."
-instrumentation: native            # native | junit
-flake_rate: 0.0                    # probability each pooled test fails per run
-num_flaky_tests: 0
+description: "No protections enabled. High flake rate. Drives §3.4 #2, §5.2 #6/7, §6.2 #4a/4b, §2.5 quick-enable + biggest-disruption buckets."
+instrumentation: native
+flake_rate: 0.40
+num_flaky_tests: 30
 num_stable_tests: 50
 include_failing_tests: false
 codeowners: true
-qa_target_branches: []
+qa_target_branches:
+    - "§3.4 #2 next-action — Start with Prevention. Enable Early Flake Detection."
+    - "§5.2 #6 — N new flaky tests reached your default branch this month. Prevention is off."
+    - "§6.2 #4a/4b — N flaky failures reached your pipelines this month."
+    - "§2.5 quick-enable suggested-card bucket"
+    - "§2.5 biggest-disruption suggested-card bucket"
 required_toggles:
     efd: off
     pr_gate: off
     atr: off
     policies: none
-    bits_proactive_prs: off
-warmup: "n/a — template has no warmup"
+    bits_proactive_prs: n/a
+warmup: "*/10 min for 3 days, then */30 min for 11 days, then 0 */6 * * *. Partial readiness T+3, full T+14."
 datadog_org: "<fill-in-org-url>"
